@@ -55,7 +55,8 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     const y = window.scrollY;
     hdr.classList.toggle("is-solid", y > film.offsetTop + film.offsetHeight - 70);
     const q = quote.getBoundingClientRect();
-    const nearQuote = q.top < window.innerHeight && q.bottom > 0;
+    const f = document.querySelector(".ftr").getBoundingClientRect();
+    const nearQuote = (q.top < window.innerHeight && q.bottom > 0) || f.top < window.innerHeight;
     fab.classList.toggle("is-on", y > film.offsetTop + film.offsetHeight - window.innerHeight * 0.5 && !nearQuote);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
