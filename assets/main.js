@@ -120,35 +120,46 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   requestAnimationFrame(tick);
 })();
 
-/* ---------- Services: cursor-follow preview + tap to open ---------- */
+/* ---------- Services: hover preview pinned beside the list + tap to open ---------- */
 (function services(){
+  const section = document.getElementById("services");
+  const list = document.getElementById("svcList");
   const rows = document.querySelectorAll(".svc-row");
   const float = document.getElementById("svcFloat");
   const img = document.getElementById("svcFloatImg");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let x = 0, y = 0, cx = 0, cy = 0, raf = null;
 
-  const loop = () => {
-    cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
-    float.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) rotate(-4deg) scale(${float.classList.contains("is-on") ? 1 : .8})`;
-    raf = requestAnimationFrame(loop);
+  const placeAt = row => {
+    const s = section.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    float.style.left = (l.right - s.left - float.offsetWidth - 96) + "px";
+    float.style.top = (r.top - s.top + r.height / 2) + "px";
+  };
+  const show = row => {
+    const src = row.dataset.img;
+    if (!float.classList.contains("is-on")) {
+      img.src = src; float.style.transition = "none"; placeAt(row);
+      void float.offsetWidth; float.style.transition = "";
+      float.classList.add("is-on");
+    } else {
+      placeAt(row);
+      if (!img.src.endsWith(src)) {
+        img.classList.add("is-swapping");
+        setTimeout(() => { img.src = src; img.classList.remove("is-swapping"); }, 160);
+      }
+    }
   };
 
   rows.forEach(row => {
-    if (fine && !reduceMotion) {
-      row.addEventListener("mouseenter", () => {
-        img.src = row.dataset.img; float.classList.add("is-on");
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
-      row.addEventListener("mouseleave", () => float.classList.remove("is-on"));
-    }
+    if (fine) row.addEventListener("mouseenter", () => show(row));
     row.addEventListener("click", () => {
       const open = row.classList.contains("is-open");
       rows.forEach(r => r.classList.remove("is-open"));
       if (!open) row.classList.add("is-open");
     });
   });
-  window.addEventListener("mousemove", e => { x = e.clientX + 170; y = e.clientY; }, { passive: true });
+  if (fine) list.addEventListener("mouseleave", () => float.classList.remove("is-on"));
 })();
 
 /* ---------- Before / after slider ---------- */
