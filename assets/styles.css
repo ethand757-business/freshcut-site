@@ -103,6 +103,20 @@ p{margin:0}
 .ribbon i{width:22px;height:22px;flex:none;background:var(--pine);border-radius:50%;width:12px;height:12px}
 @keyframes ribbon{to{transform:translateX(-50%)}}
 
+/* ---------- New service teaser (handyman look) ---------- */
+.newsvc{background:var(--mint);padding:clamp(40px,6vw,70px) 0 0}
+.newsvc-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 30px;align-items:end;text-decoration:none;color:#151515;background:#F5C33B;border:2px solid #151515;box-shadow:8px 8px 0 #151515;padding:clamp(24px,4vw,40px) clamp(22px,4vw,44px) clamp(56px,6vw,70px);overflow:hidden;transition:transform .25s var(--ease), box-shadow .25s var(--ease)}
+.newsvc-card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 #151515}
+.newsvc-tag{grid-column:1;font:700 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.newsvc-h{grid-column:1;font:900 clamp(44px,7vw,100px)/.88 "Archivo", var(--f-display);font-stretch:66%;text-transform:uppercase}
+.newsvc-p{grid-column:1;max-width:620px;font:500 16px/1.5 var(--f-body);margin-top:10px}
+.newsvc-go{grid-column:2;grid-row:3 / span 2;align-self:end;white-space:nowrap;font:700 15px/1 var(--f-mono);text-transform:uppercase;background:#151515;color:#F5C33B;padding:14px 18px}
+.newsvc-stamp{position:absolute;right:clamp(18px,3vw,40px);top:clamp(14px,2vw,24px);display:grid;place-items:center;width:96px;height:96px;border:3px solid #D2452B;border-radius:50%;color:#D2452B;font:900 20px/.9 "Archivo", var(--f-display);font-stretch:62%;text-transform:uppercase;text-align:center;transform:rotate(12deg)}
+.newsvc-ruler{position:absolute;left:0;right:0;bottom:0;height:30px;background:#FFFDF7;border-top:2px solid #151515;
+  background-image:repeating-linear-gradient(90deg,#151515 0 2px,transparent 2px 80px),repeating-linear-gradient(90deg,#151515 0 1px,transparent 1px 10px);background-size:100% 18px,100% 9px;background-repeat:no-repeat}
+.nav-new span{font:700 9.5px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;background:#F5C33B;color:#151515;padding:3px 5px;border-radius:3px;margin-left:3px;vertical-align:2px}
+.svc-link{color:var(--cut);font-weight:600}
+
 /* ---------- Promise ---------- */
 .promise{padding:clamp(80px,12vw,170px) 0;background:var(--mint)}
 .promise-grid{display:grid;grid-template-columns:1fr 360px;gap:28px 64px;align-items:end}
@@ -280,7 +294,7 @@ p{margin:0}
   .promise-grid,.proof-copy,.quote-grid,.area-grid{grid-template-columns:1fr}
   .proof-h{grid-row:auto}
   .promise-side{max-width:440px}
-  .svc-row{grid-template-columns:44px 1fr 64px;gap:14px;padding:22px 0;cursor:pointer}
+  .svc-row{grid-template-columns:44px minmax(0,1fr) 64px;gap:14px;padding:22px 0;cursor:pointer}
   .svc-row:hover{padding-left:0}
   .svc-row:hover .svc-body h3{color:inherit}
   .svc-row:hover .svc-body p{max-height:0;opacity:0}
@@ -301,6 +315,12 @@ p{margin:0}
   .area-img{border-radius:120px 22px 22px 22px}
   .ftr-grid{grid-template-columns:1fr}
   .fab{display:inline-block}
+}
+@media (max-width: 640px){
+  .newsvc-card{grid-template-columns:1fr}
+  .newsvc-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
+  .newsvc-stamp{width:74px;height:74px;font-size:16px}
+  .newsvc-h{padding-right:70px}
 }
 @media (max-width: 480px){
   .brand-sub{display:none}

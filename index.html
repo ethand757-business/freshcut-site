@@ -15,9 +15,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Archivo:wdth,wght@62..125,900&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero.webp">
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css?v=6">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
     <a href="#proof">Results</a>
     <a href="#seasons">Seasons</a>
     <a href="#area">Area</a>
+    <a class="nav-new" href="handyman/">Handyman <span>New</span></a>
   </nav>
   <a class="hdr-call" data-cfg-href="tel" href="tel:+15555550123"><span class="dot"></span><span data-cfg="phone">(555) 555-0123</span></a>
   <a class="hdr-quote" href="#quote">Free quote</a>
@@ -80,6 +81,20 @@
     <span>Weekly mowing</span><i></i><span>Crisp edging</span><i></i><span>Fresh mulch</span><i></i><span>Spring &amp; fall cleanups</span><i></i><span>Hedge sculpting</span><i></i><span>Handyman work</span><i></i>
   </div>
 </div>
+
+<!-- ============ NEW SERVICE TEASER (links to the handyman page) ============ -->
+<section class="newsvc" aria-label="New service: Fresh Cut Handyman">
+  <div class="wrap">
+    <a class="newsvc-card" href="handyman/">
+      <span class="newsvc-stamp" aria-hidden="true">New<br>Service</span>
+      <span class="newsvc-tag">Introducing</span>
+      <span class="newsvc-h">Fresh Cut Handyman</span>
+      <span class="newsvc-p">The small jobs, finally done. Fences, gutters, doors, mounting and more, from the crew that already cuts your lawn.</span>
+      <span class="newsvc-go">Take a look <span aria-hidden="true">&rarr;</span></span>
+      <span class="newsvc-ruler" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>
 
 <!-- ============ INTRO / PROMISE ============ -->
 <section class="promise">
@@ -127,7 +142,7 @@
       </li>
       <li class="svc-row" data-img="assets/img/truck.webp">
         <span class="svc-n">05</span>
-        <div class="svc-body"><h3>Handyman work</h3><p>Small repairs and odd jobs around the house and yard, handled by the same crew you already trust.</p></div>
+        <div class="svc-body"><h3>Handyman work</h3><p>Small repairs and odd jobs around the house and yard, handled by the same crew you already trust. <a class="svc-link" href="handyman/">See the new handyman service &rarr;</a></p></div>
         <img class="svc-thumb" src="assets/img/truck.webp" alt="" loading="lazy">
         <span class="svc-go" aria-hidden="true">+</span>
       </li>
@@ -156,7 +171,7 @@
   </div>
 </section>
 
-<!-- ============ RECENT WORK (real photos; hidden until photos are listed in assets/main.js) ============ -->
+<!-- ============ RECENT WORK (real photos; hidden until photos are listed in assets/config.js) ============ -->
 <section class="work" id="work" hidden>
   <div class="wrap">
     <div class="work-head">
@@ -282,6 +297,7 @@
 
 <a class="fab" href="#quote" aria-label="Get a free quote">Free quote</a>
 
-<script src="assets/main.js?v=3" defer></script>
+<script src="assets/config.js?v=4" defer></script>
+<script src="assets/main.js?v=4" defer></script>
 </body>
 </html>
