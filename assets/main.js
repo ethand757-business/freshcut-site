@@ -112,7 +112,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     const s = section.getBoundingClientRect();
     const l = list.getBoundingClientRect();
     const r = row.getBoundingClientRect();
-    float.style.left = (l.right - s.left - float.offsetWidth - 96) + "px";
+    float.style.left = (l.right - s.left - float.offsetWidth - 92) + "px"; // sits in the lane reserved by .svc-body padding
     float.style.top = (r.top - s.top + r.height / 2) + "px";
   };
   const show = row => {
